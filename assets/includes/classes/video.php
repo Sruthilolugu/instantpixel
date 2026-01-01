@@ -231,22 +231,19 @@ class video {
     }
 
     public function getComments() {
+        $id = $this->getId();
         $query = $this->con->prepare("SELECT * FROM comments WHERE videoId=:videoId AND responseTo=0 ORDER BY datePosted DESC");
         $query->bindParam(":videoId", $id);
-
-        $id = $this->getId();
-
         $query->execute();
-
+    
         $comments = array();
-
         while($row = $query->fetch(PDO::FETCH_ASSOC)) {
             $comment = new comment($this->con, $row, $this->userLoggedInObj, $id);
             array_push($comments, $comment);
         }
-
         return $comments;
     }
+    
 
     public function getThumbnail(){
 

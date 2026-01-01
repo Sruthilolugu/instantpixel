@@ -1,6 +1,5 @@
 <?php
-
-class commentSection{
+class commentSection {
 
     private $con, $video, $userLoggedInObj;
 
@@ -12,7 +11,6 @@ class commentSection{
 
     public function create(){
         return $this->createCommentSection();
-        
     }
 
     private function createCommentSection(){
@@ -21,35 +19,34 @@ class commentSection{
         $videoId = $this->video->getId();
 
         $profileButton = buttonProvider::createUserProfileButton($this->con, $postedBy);
-        $commentAction = "postComment(this, \"$postedBy\", $videoId, null, \"comments\")";
-        $commentButton = buttonProvider::createButton("COMMENT", null, $commentAction, "postComment");
 
+        $commentAction = "postComment(this, '$postedBy', $videoId, null, 'commentsContainer')";
+        $commentButton = "<button type='button' onclick=\"$commentAction\" class='postCommentButton'>COMMENT</button>
+                          <div class='spinner' style='display:none;'></div>";
+
+        // Fetch comments from video getComments method
         $comments = $this->video->getComments();
         $commentItems = "";
-        foreach($comments as $comment) {
+        foreach ($comments as $comment) {
             $commentItems .= $comment->create();
         }
 
-        return "<div class='commentSection'>
-                    <div class='header'>
-                        <span class='commentCount'>$numComments Comments</span>
-                        <div class='commentForm'>
-                            $profileButton
-                            <textarea class='commentBody' placeholder='Add a Comment'></textarea>
-                            $commentButton  
-                        </div>  
-                    </div> 
-                    <div class='comments'>
-                    $commentItems
-                    </div>
-
-                </div>";
+        return <<<HTML
+<div class="commentSection">
+    <div class="header">
+        <span class="commentCount">{$numComments} Comments</span>
+        <div class="commentForm">
+            {$profileButton}
+            <textarea class="commentBody" placeholder="Add a Comment"></textarea>
+            {$commentButton}
+        </div>
+    </div>
+    <div class="commentsContainer">
+        {$commentItems}
+    </div>
+</div>
+HTML;
     }
 
-    
 }
-
-
-
-
 ?>

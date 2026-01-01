@@ -23,7 +23,7 @@ require_once("commentControls.php");
         public function create(){
             $id = $this->sqlData["id"];
             $videoId = $this->getVideoId();
-            $body = $this->sqlData["body"];
+            $body = htmlspecialchars($this->sqlData["body"]);
             $postedBy = $this->sqlData["postedBy"];
             $profileButton = buttonProvider::createUserProfileButton($this->con, $postedBy);
             

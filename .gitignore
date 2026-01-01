@@ -1,0 +1,16 @@
+# macOS system files
+.DS_Store
+
+# Uploads (user generated content)
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+
+# ML models (keep if needed, else comment)
+# *.pkl
+
+# Jupyter
+.ipynb_checkpoints/
+

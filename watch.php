@@ -5,24 +5,20 @@ require_once("assets/includes/classes/videoInfoSection.php");
 require_once("assets/includes/classes/commentSection.php");
 require_once("assets/includes/classes/comment.php");
 
-
-
 if(!isset($_GET["id"])){
     echo "no url passed into the page";
     exit();
-
 }
 
 $video = new video($con, $_GET["id"], $userLoggedInObj);
 $video->incrementViews();
 ?>
 
-<script src = "javascript/videoPlayerActions.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="javascript/videoPlayerActions.js"></script>
+<script src="javascript/commentActions.js"></script>
 
-<script src = "javascript/commentActions.js"></script>
-
-<div class = "watchLeft">
-
+<div class="watchLeft">
     <?php
         $videoPlayer = new videoPlayer($video);
         echo $videoPlayer->create(true);
@@ -33,16 +29,13 @@ $video->incrementViews();
         $commentSection = new commentSection($con, $video, $userLoggedInObj);
         echo $commentSection->create();
     ?>
-
 </div>
 
-<div class = "suggestions">
+<div class="suggestions">
     <?php
         $videoGrid = new videoGrid($con, $userLoggedInObj);
         echo $videoGrid->create(null, null, false);
-
     ?>
-
 </div>
 
 <?php require_once("assets/includes/footer.php"); ?>
